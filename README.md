@@ -73,7 +73,7 @@ npm install
 npm run dev                 # http://localhost:3000
 ```
 
-### Demo logins (from seed — change before deployment)
+### Demo logins (seeded on the live database)
 
 | Role   | Email               | Password  |
 |--------|---------------------|-----------|
@@ -92,10 +92,18 @@ npm run dev                 # http://localhost:3000
   With keys, checkout redirects to Stripe and the webhook marks bookings paid only
   after signature verification. Test card: `4242 4242 4242 4242`.
 
-## Live links & repos (fill before submission)
+## Live links & repos
 
-- Live client: _TODO_
-- Live server: _TODO_
+- Live client: https://turfo.pages.dev
+- Live server: https://turfo-server.onrender.com (health check: https://turfo-server.onrender.com/api/health)
+- Demo logins: admin@turfo.com / admin123 · owner@turfo.com / owner123 · player@turfo.com / player123
+
+> **Note on cold start:** the server runs on Render's free tier, which sleeps
+> after a period of inactivity. The first request after sleeping can take
+> roughly 30–60 seconds to wake the server (the site shows a loading state
+> meanwhile); after that, responses are fast. This is expected free-tier
+> behaviour, not a bug.
+
 - GitHub client repo: https://github.com/Aiman03-del/turfo-client
 - GitHub server repo: https://github.com/Aiman03-del/turfo-server
 
