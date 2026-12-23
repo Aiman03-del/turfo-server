@@ -10,7 +10,7 @@ const { adminStats } = require("./admin");
 
 const router = express.Router();
 const sumPaid = (bookings) =>
-  bookings.filter((b) => b.paymentStatus === "paid").reduce((s, b) => s + b.totalPrice, 0);
+  bookings.filter((b) => b.paymentStatus === "paid" && b.status !== "cancelled").reduce((s, b) => s + b.totalPrice, 0);
 const byStatus = (bookings) =>
   bookings.reduce((acc, b) => ({ ...acc, [b.status]: (acc[b.status] || 0) + 1 }), {});
 

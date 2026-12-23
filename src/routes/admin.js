@@ -79,7 +79,7 @@ async function adminStats() {
   const [users, turfs, bookings, paidAgg, byRole] = await Promise.all([
     User.countDocuments(), Turf.countDocuments(), Booking.countDocuments(),
     Booking.aggregate([
-      { $match: { paymentStatus: "paid" } },
+      { $match: { paymentStatus: "paid", status: { $ne: "cancelled" } } },
       { $group: { _id: null, revenue: { $sum: "$totalPrice" }, count: { $sum: 1 } } },
     ]),
     User.aggregate([{ $group: { _id: "$role", count: { $sum: 1 } } }]),
