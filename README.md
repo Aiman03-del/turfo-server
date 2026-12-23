@@ -35,7 +35,7 @@ admin supervises users and payments.
 - **Server:** Node.js + Express
 - **Database:** MongoDB with Mongoose
 - **Auth:** JWT (`jsonwebtoken`) + bcrypt + Google Identity Services
-- **Payment:** Stripe Checkout (sandbox/test keys) with a mock fallback
+- **Payment:** Stripe Checkout (sandbox/test keys), verified server-side
 
 ## Where is the token stored, and why?
 
@@ -81,16 +81,18 @@ npm run dev                 # http://localhost:3000
 | Owner  | owner@turfo.com  | owner123  |
 | Player | player@turfo.com | player123 |
 
-## Google login & Stripe (placeholders ready)
+## Google login & Stripe (configured on the live deployment)
 
-- **Google:** create an OAuth client in Google Cloud Console, put the client ID in
-  `server/.env` (`GOOGLE_CLIENT_ID`) and `client/.env.local`
-  (`NEXT_PUBLIC_GOOGLE_CLIENT_ID`). The button and server verification are already
-  wired; without the ID the button shows as "not configured yet".
-- **Stripe:** add test keys (`sk_test_...`, `whsec_...`) to `server/.env`. Without
-  them, payment runs in **mock sandbox mode** so the full flow can be demoed.
-  With keys, checkout redirects to Stripe and the webhook marks bookings paid only
-  after signature verification. Test card: `4242 4242 4242 4242`.
+- **Google:** the live deployment has an OAuth client configured
+  (`GOOGLE_CLIENT_ID` on the server, `NEXT_PUBLIC_GOOGLE_CLIENT_ID` on the
+  client); the server verifies the ID token before issuing our JWT. For local
+  setup, create your own OAuth client in Google Cloud Console and add
+  `http://localhost:3000` (and your deployed origin) as authorized JavaScript
+  origins.
+- **Stripe:** the live server uses Stripe **test/sandbox** keys; checkout
+  redirects to Stripe and bookings are marked paid only after server-side
+  verification (webhook signature / session retrieval). Test card:
+  `4242 4242 4242 4242`, any future expiry and CVC — no real charge.
 
 ## Live links & repos
 
@@ -112,7 +114,7 @@ npm run dev                 # http://localhost:3000
 ```
 ph-task/
 ├── client/                  # Next.js
-│   ├── app/                 # pages: home, login, register, turfs/[id],
+│   ├── app/                 # pages: home, login, register, turfs/detail,
 │   │                        # dashboard, my-bookings, my-turfs, admin
 │   ├── components/          # Navbar, GoogleButton
 │   └── lib/api.js           # fetch wrapper + token storage

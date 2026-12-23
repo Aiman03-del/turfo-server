@@ -120,7 +120,7 @@ router.post("/webhook", asyncHandler(async (req, res) => {
   if (isObjectId(bookingId)) {
     if (event.type === "checkout.session.completed" && session.payment_status === "paid") {
       const booking = await Booking.findById(bookingId);
-      if (booking && session.amount_total === Math.round(booking.totalPrice * 100)) {
+      if (booking && session.currency === "bdt" && session.amount_total === Math.round(booking.totalPrice * 100)) {
         await markPaid(booking, session.id);
       }
     } else if (["checkout.session.expired", "checkout.session.async_payment_failed"].includes(event.type)) {
