@@ -45,7 +45,15 @@ function validateSlot(date, startTime, endTime) {
   if (mins <= 0) return "End time must be after start time";
   if (mins < 30) return "Minimum booking is 30 minutes";
   if (mins > 12 * 60) return "Maximum booking is 12 hours";
-  if (date < todayDhaka()) return "Cannot book a date in the past";
+  const today = todayDhaka();
+  if (date < today) return "Cannot book a date in the past";
+  if (date === today) {
+    // Same-day slot must still be in the future (Dhaka local time).
+    const now = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).format(new Date());
+    if (toMinutes(startTime) <= toMinutes(now)) return "Cannot book a time that has already passed today";
+  }
   return null;
 }
 

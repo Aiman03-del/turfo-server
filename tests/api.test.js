@@ -138,6 +138,8 @@ test("booking validation, double-booking, adjacency, concurrency", async () => {
   assert.equal((await book(S.player.token, "25:00", "26:00")).status, 400);
   assert.equal((await book(S.player.token, "10:00", "11:00", "2020-01-01")).status, 400);
   assert.equal((await book(S.player.token, "10:00", "11:00", "2030-02-30")).status, 400);
+  const todayDhaka = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
+  assert.equal((await book(S.player.token, "00:00", "01:00", todayDhaka)).status, 400); // past time today
 
   const b1 = await book(S.player.token, "10:00", "12:00");
   assert.equal(b1.status, 201, JSON.stringify(b1.data));
