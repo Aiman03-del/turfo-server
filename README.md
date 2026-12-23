@@ -96,8 +96,8 @@ npm run dev                 # http://localhost:3000
 
 - Live client: _TODO_
 - Live server: _TODO_
-- GitHub client repo: _TODO_
-- GitHub server repo: _TODO_
+- GitHub client repo: https://github.com/Aiman03-del/turfo-client
+- GitHub server repo: https://github.com/Aiman03-del/turfo-server
 
 ## Project structure
 
